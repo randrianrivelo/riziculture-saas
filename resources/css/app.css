@@ -1,11 +1,250 @@
-@import 'tailwindcss';
+/* ============================================================
+   Riziculture SaaS — styles sobres, préfixe rz-
+   ============================================================ */
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
+:root {
+    --rz-bg: #f5f7f9;
+    --rz-fg: #1f2937;
+    --rz-primary: #2f7d32;
+    --rz-primary-dark: #245c26;
+    --rz-border: #d1d5db;
+    --rz-danger: #b91c1c;
+    --rz-success: #15803d;
+}
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+* { box-sizing: border-box; }
+
+body.rz-body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--rz-bg);
+    color: var(--rz-fg);
+    line-height: 1.5;
+}
+
+/* Header */
+.rz-header {
+    background: #fff;
+    border-bottom: 1px solid var(--rz-border);
+}
+.rz-header__inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.rz-header__logo {
+    font-weight: 700;
+    color: var(--rz-primary);
+    text-decoration: none;
+}
+.rz-header__nav { display: flex; align-items: center; gap: 1rem; }
+.rz-header__user { font-size: .9rem; color: #6b7280; }
+.rz-header__form { margin: 0; }
+
+/* Main */
+.rz-main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+/* Cards */
+.rz-card {
+    background: #fff;
+    border: 1px solid var(--rz-border);
+    border-radius: .5rem;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+}
+.rz-card__title { margin-top: 0; font-size: 1.25rem; }
+
+/* Forms */
+.rz-form { display: flex; flex-direction: column; gap: 1rem; }
+.rz-field { display: flex; flex-direction: column; gap: .25rem; }
+.rz-field__label { font-weight: 600; font-size: .9rem; }
+.rz-field__input {
+    padding: .5rem .75rem;
+    border: 1px solid var(--rz-border);
+    border-radius: .375rem;
+    font-size: 1rem;
+}
+.rz-field__input:focus {
+    outline: 2px solid var(--rz-primary);
+    outline-offset: 1px;
+}
+.rz-field--checkbox { flex-direction: row; align-items: center; }
+
+/* Buttons */
+.rz-btn {
+    display: inline-block;
+    padding: .5rem 1rem;
+    border-radius: .375rem;
+    border: 1px solid transparent;
+    font-size: .95rem;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+}
+.rz-btn--primary {
+    background: var(--rz-primary);
+    color: #fff;
+}
+.rz-btn--primary:hover { background: var(--rz-primary-dark); }
+.rz-btn--ghost {
+    background: transparent;
+    border-color: var(--rz-border);
+    color: var(--rz-fg);
+}
+
+/* Alerts */
+.rz-alert {
+    padding: .75rem 1rem;
+    border-radius: .375rem;
+    margin-bottom: 1rem;
+    border: 1px solid transparent;
+}
+.rz-alert--success {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    color: var(--rz-success);
+}
+.rz-alert--danger {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: var(--rz-danger);
+}
+.rz-alert__list { margin: 0; padding-left: 1.25rem; }
+
+/* Auth page */
+.rz-auth {
+    max-width: 420px;
+    margin: 3rem auto;
+}
+
+/* Dashboard */
+.rz-dashboard h1 { margin-top: 0; }
+
+/* Definition lists */
+.rz-dl { margin: 0; }
+.rz-dl dt {
+    font-weight: 600;
+    font-size: .85rem;
+    color: #6b7280;
+    margin-top: 1rem;
+}
+.rz-dl dd { margin: 0 0 .5rem 0; }
+
+/* Toolbar */
+.rz-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+.rz-toolbar h1 { margin: 0; }
+
+/* Tables */
+.rz-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .9rem;
+}
+.rz-table th,
+.rz-table td {
+    padding: .5rem .75rem;
+    border-bottom: 1px solid var(--rz-border);
+    text-align: left;
+}
+.rz-table th {
+    background: #f9fafb;
+    font-weight: 600;
+}
+
+/* Fieldsets */
+.rz-fieldset {
+    border: 1px solid var(--rz-border);
+    border-radius: .375rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+.rz-fieldset legend {
+    padding: 0 .5rem;
+    font-weight: 600;
+}
+
+
+/* Alerts — types supplémentaires */
+.rz-alert--info {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #1d4ed8;
+}
+.rz-alert--warning {
+    background: #fffbeb;
+    border-color: #fde68a;
+    color: #b45309;
+}
+
+/* Buttons — danger */
+.rz-btn--danger {
+    background: var(--rz-danger);
+    color: #fff;
+}
+
+/* Champ requis */
+.rz-required { color: var(--rz-danger); }
+
+/* Erreur de champ */
+.rz-field__error {
+    color: var(--rz-danger);
+    font-size: .8rem;
+    margin-top: .25rem;
+}
+
+/* Badges */
+.rz-badge {
+    display: inline-block;
+    padding: .15rem .5rem;
+    border-radius: .25rem;
+    font-size: .75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+.rz-badge--success { background: #dcfce7; color: #166534; }
+.rz-badge--danger  { background: #fee2e2; color: #991b1b; }
+.rz-badge--warning { background: #fef3c7; color: #92400e; }
+.rz-badge--neutre  { background: #e5e7eb; color: #374151; }
+
+/* Table wrapper */
+.rz-table-wrapper {
+    overflow-x: auto;
+    margin-bottom: 1rem;
+}
+
+/* Navigation */
+.rz-nav-link {
+    color: var(--rz-fg);
+    text-decoration: none;
+    padding: .25rem .5rem;
+    border-radius: .25rem;
+    font-size: .9rem;
+}
+.rz-nav-link:hover { background: #f3f4f6; }
+.rz-nav-link--active {
+    background: var(--rz-primary);
+    color: #fff;
+}
+
+/* Footer */
+.rz-footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: #6b7280;
+    font-size: .85rem;
+    border-top: 1px solid var(--rz-border);
+    margin-top: 3rem;
 }

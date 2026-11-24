@@ -1,59 +1,158 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Riziculture SaaS
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Plateforme SaaS de gestion d'exploitations rizicoles en Analamanga (Madagascar).
 
-## About Laravel
+- **Laravel 12**, PHP 8.2, MySQL 8.0.16+ (ou MariaDB 10.4 en dev)
+- **Interface en malagasy** (`lang/mg`)
+- **Isolation multi-tenant** par exploitation
+- **Journal d'audit chaîné par HMAC-SHA256**
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Prérequis
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- PHP 8.2 avec extensions `pdo_mysql`, `zip`, `mbstring`, `openssl`
+- Composer
+- Node.js 20+ (pour Vite)
+- MySQL 8.0.16+ (recommandé) ou MariaDB 10.4 (dev, CHECK non appliqués)
+- XAMPP (optionnel, pour Apache/MySQL)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Installation
 
-## Learning Laravel
+### 1. Cloner et installer les dépendances
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+```bash
+composer install
+npm install
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 2. Configurer l'environnement
 
-## Laravel Sponsors
+Copier `.env.example` vers `.env` :
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```bash
+cp .env.example .env
+```
 
-### Premium Partners
+Puis renseigner :
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+- `DB_DATABASE=riziculture`
+- `DB_USERNAME=root`
+- `DB_PASSWORD=` (vide sous XAMPP)
+- `AUDIT_HMAC_KEY=` → générer avec :
+  ```bash
+  php -r "echo bin2hex(random_bytes(32));"
+  ```
 
-## Contributing
+### 3. Générer la clé d'application
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+php artisan key:generate
+```
 
-## Code of Conduct
+### 4. Créer les bases MySQL
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Via phpMyAdmin ou en ligne de commande :
 
-## Security Vulnerabilities
+```sql
+CREATE DATABASE riziculture CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE riziculture_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 5. Migrer et semer
 
-## License
+```bash
+php artisan migrate:fresh --seed
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 6. Compiler les assets
+
+```bash
+npm run build
+```
+
+### 7. Lancer le serveur
+
+```bash
+php artisan serve
+```
+
+Ouvrir `http://127.0.0.1:8000`.
+
+## Comptes de démonstration
+
+Tous les comptes ont le mot de passe **`password123`**.
+
+| Email | Rôle | Exploitation |
+|---|---|---|
+| `admin@riziculture.mg` | Administrateur plateforme | — |
+| `responsable1@riziculture.mg` | Responsable | Rizières d'Antananarivo |
+| `responsable2@riziculture.mg` | Responsable | Rizières d'Ambohidratrimo |
+| `technicien1.1@riziculture.mg` | Technicien | Rizières d'Antananarivo |
+| `technicien1.2@riziculture.mg` | Technicien | Rizières d'Antananarivo |
+| `technicien2.1@riziculture.mg` | Technicien | Rizières d'Ambohidratrimo |
+| `technicien2.2@riziculture.mg` | Technicien | Rizières d'Ambohidratrimo |
+
+> ⚠️ **Données de démonstration** : toutes les valeurs agronomiques sont fictives et marquées `DONNÉES DE DÉMONSTRATION`.
+
+## Tests
+
+```bash
+php artisan test
+```
+
+Attendu : **28 tests, 62 assertions**.
+
+> Les tests tournent sur MySQL (`riziculture_test`) car les verrous nommés et les colonnes générées stockées ne sont pas supportés par SQLite.
+
+## Journal d'audit
+
+Vérifier l'intégrité des chaînes :
+
+```bash
+php artisan audit:verify
+```
+
+Attendu : `Chaîne platform : OK` + une ligne par exploitation.
+
+Chaque chaîne est protégée par un **verrou nommé MySQL** (`GET_LOCK`) et scellée par **HMAC-SHA256**. Une modification manuelle d'une entrée est détectée.
+
+## Écarts assumés (environnement de dev)
+
+- **MariaDB 10.4** (XAMPP) au lieu de MySQL 8.0.16+ : les contraintes `CHECK` sont **acceptées mais non appliquées**. La règle métier reste garantie par les Services (testés). La cible production est MySQL 8.0.16+.
+- **AES-256-GCM** activé (supporté par Laravel 12).
+
+## Structure du projet
+
+```
+app/
+├── Console/Commands/       # audit:verify
+├── Enums/                  # 11 enums (Role, StatutCampagne, etc.)
+├── Http/
+│   ├── Controllers/        # Auth, Admin
+│   ├── Middleware/         # RoleMiddleware
+│   └── Requests/           # LoginRequest
+├── Models/                 # 16 modèles + trait BelongsToExploitation
+├── Policies/               # Exploitation, User, Parcelle
+└── Services/               # AuditService, AuditChainVerifier
+database/
+├── factories/              # Exploitation, User, Parcelle
+├── migrations/             # 5 migrations (16 tables)
+└── seeders/                # DatabaseSeeder
+lang/mg/                    # Traductions malagasy
+resources/views/
+├── components/             # 6 composants Blade réutilisables
+├── layouts/                # Layout principal
+├── auth/                   # Connexion
+├── admin/                  # Administration
+└── parcelles/              # Preuve d'isolation
+tests/Feature/              # 6 fichiers de tests
+```
+
+## Soutenance
+
+Chaque migration, Policy, transaction et test est commenté en français et **explicable ligne par ligne** :
+
+- `BelongsToExploitation` : Global Scope + remplissage auto
+- `AuditService` : verrou nommé + HMAC + JSON canonique
+- `Campagne` : colonne générée `parcelle_active_id` (1 seule campagne active par parcelle)
+- `MouvementStock` : immuable (updating/deleting lèvent une exception)
+- `LoginRequest` : rate limiting 5/min par email+IP
