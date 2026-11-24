@@ -9,6 +9,7 @@ use App\Http\Requests\Technicien\StoreTechnicienRequest;
 use App\Http\Requests\Technicien\UpdateTechnicienRequest;
 use App\Models\User;
 use App\Services\AuditService;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -16,9 +17,10 @@ use Illuminate\View\View;
 
 class TechnicienController extends Controller
 {
+    use AuthorizesRequests;
+
     public function index(): View
     {
-        // User n'a PAS de Global Scope : filtre EXPLICITE par exploitation
         $techniciens = User::where('exploitation_id', auth()->user()->exploitation_id)
             ->where('role', Role::Technicien)
             ->orderBy('nom')
@@ -29,12 +31,12 @@ class TechnicienController extends Controller
 
     public function create(): View
     {
+        $this->authorize('createTechnicien', User::class);
         return view('responsable.techniciens.create');
     }
 
     public function store(StoreTechnicienRequest $request): RedirectResponse
     {
-        // Rôle et exploitation IMPOSÉS côté serveur (jamais lus du formulaire)
         $technicien = new User();
         $technicien->nom             = $request->validated('nom');
         $technicien->email           = $request->validated('email');
@@ -60,12 +62,28 @@ class TechnicienController extends Controller
 
     public function edit(User $technicien): View
     {
-        // La Policy a déjà autorisé l'accès
+        // Vérification explicite : le technicien doit être de la même exploitation
+        // et avoir le rôle technicien (User n'a pas de Global Scope)
+        $this->authorize('update', $technicien);
+
+        if ($technicien->exploitation_id !== auth()->user()->exploitation_id
+            || $technicien->role !== Role::Technicien) {
+            abort(403);
+        }
+
         return view('responsable.techniciens.edit', compact('technicien'));
     }
 
     public function update(UpdateTechnicienRequest $request, User $technicien): RedirectResponse
     {
+        // Double barrière : Policy + vérification explicite
+        $this->authorize('update', $technicien);
+
+        if ($technicien->exploitation_id !== auth()->user()->exploitation_id
+            || $technicien->role !== Role::Technicien) {
+            abort(403);
+        }
+
         $technicien->nom       = $request->validated('nom');
         $technicien->email     = $request->validated('email');
         $technicien->telephone = $request->validated('telephone');
@@ -91,8 +109,10 @@ class TechnicienController extends Controller
 
     public function toggleActif(User $technicien): RedirectResponse
     {
-        // Sécurité : on ne peut pas désactiver un non-technicien via cette route
-        if ($technicien->role !== Role::Technicien) {
+        $this->authorize('update', $technicien);
+
+        if ($technicien->exploitation_id !== auth()->user()->exploitation_id
+            || $technicien->role !== Role::Technicien) {
             abort(403);
         }
 

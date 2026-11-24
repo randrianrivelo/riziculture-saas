@@ -156,3 +156,13 @@ Chaque migration, Policy, transaction et test est commenté en français et **ex
 - `Campagne` : colonne générée `parcelle_active_id` (1 seule campagne active par parcelle)
 - `MouvementStock` : immuable (updating/deleting lèvent une exception)
 - `LoginRequest` : rate limiting 5/min par email+IP
+
+## Sprint 2 — fonctionnalités
+
+- **Techniciens (US06)** : le responsable crée, modifie et désactive les techniciens de son exploitation. Rôle et exploitation imposés côté serveur.
+- **Variétés (US08)** : l'administrateur gère variétés et calendriers culturaux. Archivage au lieu de suppression.
+- **Parcelles (US09)** : CRUD pour le responsable, lecture pour le technicien, désactivation si campagne active.
+- **Campagnes (US10, US11)** : une seule campagne active par parcelle (verrou nommé + index unique sur `parcelle_active_id`). Clôture irréversible.
+- **Irrigation (US16)** : verrou `lockForUpdate` sur la campagne, calcul `bcadd`, refus si dépassement du budget d'eau.
+- **Incidents (US19, US20)** : déclaration technicien, décision responsable, événement `IncidentValidated` après commit.
+
