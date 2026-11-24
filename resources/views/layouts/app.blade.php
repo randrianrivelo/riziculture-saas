@@ -21,6 +21,7 @@
                         {{ __('messages.dashboard.titre') }}
                     </a>
 
+                    {{-- ===== Administrateur ===== --}}
                     @if (auth()->user()->role?->value === 'administrateur')
                         <a href="{{ route('admin.exploitations.index') }}"
                            class="rz-nav-link {{ request()->routeIs('admin.exploitations.*') ? 'rz-nav-link--active' : '' }}">
@@ -30,12 +31,32 @@
                            class="rz-nav-link {{ request()->routeIs('admin.users.*') ? 'rz-nav-link--active' : '' }}">
                             {{ __('messages.admin.utilisateurs') }}
                         </a>
+                        <a href="{{ route('admin.varietes.index') }}"
+                           class="rz-nav-link {{ request()->routeIs('admin.varietes.*') ? 'rz-nav-link--active' : '' }}">
+                            {{ __('messages.variete.titre') }}
+                        </a>
                     @endif
 
+                    {{-- ===== Responsable ===== --}}
                     @if (auth()->user()->role?->value === 'responsable')
                         <a href="{{ route('responsable.techniciens.index') }}"
-                            class="rz-nav-link {{ request()->routeIs('responsable.techniciens.*') ? 'rz-nav-link--active' : '' }}">
-                                {{ __('messages.technicien.titre') }}
+                           class="rz-nav-link {{ request()->routeIs('responsable.techniciens.*') ? 'rz-nav-link--active' : '' }}">
+                            {{ __('messages.technicien.titre') }}
+                        </a>
+                    @endif
+
+                    {{-- ===== Responsable + Technicien ===== --}}
+                    @if (in_array(auth()->user()->role?->value, ['responsable', 'technicien'], true))
+                        <a href="{{ route('parcelles.index') }}"
+                           class="rz-nav-link {{ request()->routeIs('parcelles.*') ? 'rz-nav-link--active' : '' }}">
+                            {{ __('messages.parcelle.titre') }}
+                        </a>
+                    @endif
+
+                    @if (in_array(auth()->user()->role?->value, ['responsable', 'technicien'], true))
+                        <a href="{{ route('campagnes.index') }}"
+                        class="rz-nav-link {{ request()->routeIs('campagnes.*') ? 'rz-nav-link--active' : '' }}">
+                            {{ __('messages.campagne.titre') }}
                         </a>
                     @endif
 

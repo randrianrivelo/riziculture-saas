@@ -248,3 +248,43 @@ body.rz-body {
     border-top: 1px solid var(--rz-border);
     margin-top: 3rem;
 }
+
+
+/* Groupe de boutons d'action */
+.rz-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: 1rem;
+}
+
+/* Ligne de formulaire horizontale (recherche, calendrier) */
+.rz-form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    align-items: flex-end;
+}
+.rz-form-row .rz-field { flex: 1 1 180px; }
+
+/* Barre de progression (budget d'eau) */
+.rz-progress {
+    width: 100%;
+    height: 1rem;
+    background: #e5e7eb;
+    border-radius: .5rem;
+    overflow: hidden;
+    margin-top: .5rem;
+}
+.rz-progress__bar {
+    height: 100%;
+    background: var(--rz-primary);
+    transition: width .3s ease;
+}
+.rz-progress__label {
+    text-align: right;
+    font-size: .85rem;
+    color: #6b7280;
+    margin: .25rem 0 0;
+}
+.rz-progress__bar--danger { background: var(--rz-danger); }

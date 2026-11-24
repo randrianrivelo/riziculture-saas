@@ -7,6 +7,7 @@ use App\Enums\Role;
 use App\Models\Exploitation;
 use App\Models\Parcelle;
 use App\Models\User;
+use App\Models\VarieteRiz;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -14,14 +15,45 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // ============================================================
         // 1. Administrateur de la plateforme (exploitation_id = null)
+        // ============================================================
         User::factory()->administrateur()->create([
             'nom'      => 'Admin Plateforme',
             'email'    => 'admin@riziculture.mg',
             'password' => Hash::make('password123'),
         ]);
 
-        // 2. Deux exploitations fictives en Analamanga
+        // ============================================================
+        // 2. Référentiel des variétés — DONNÉES DE DÉMONSTRATION
+        //    Aucune valeur agronomique présentée comme réelle.
+        // ============================================================
+        VarieteRiz::create([
+            'nom'                 => 'X265',
+            'cycle_jours'         => 120,
+            'rendement_reference' => 4.50,
+            'source'              => 'DONNÉES DE DÉMONSTRATION À VÉRIFIER',
+            'archive'             => false,
+        ]);
+        VarieteRiz::create([
+            'nom'                 => 'FOFIFA 160',
+            'cycle_jours'         => 130,
+            'rendement_reference' => 5.20,
+            'source'              => 'DONNÉES DE DÉMONSTRATION À VÉRIFIER',
+            'archive'             => false,
+        ]);
+        VarieteRiz::create([
+            'nom'                 => 'Makalioka 34',
+            'cycle_jours'         => 110,
+            'rendement_reference' => 3.80,
+            'source'              => 'DONNÉES DE DÉMONSTRATION À VÉRIFIER',
+            'archive'             => false,
+        ]);
+
+        // ============================================================
+        // 3. Deux exploitations fictives en Analamanga
+        //    Chacune : 1 responsable, 2 techniciens, 3 parcelles
+        // ============================================================
         $noms = [
             'DONNÉES DE DÉMONSTRATION — Rizières d\'Antananarivo',
             'DONNÉES DE DÉMONSTRATION — Rizières d\'Ambohidratrimo',
@@ -59,7 +91,7 @@ class DatabaseSeeder extends Seeder
                 $technicien->save();
             }
 
-            // 3 parcelles — exploitation_id passé explicitement (pas d'utilisateur connecté)
+            // 3 parcelles — exploitation_id passé explicitement
             for ($p = 1; $p <= 3; $p++) {
                 Parcelle::create([
                     'exploitation_id' => $exploitation->id,

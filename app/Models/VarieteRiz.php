@@ -26,4 +26,8 @@ class VarieteRiz extends Model
     {
         return $this->hasMany(CalendrierCultural::class, 'variete_id');
     }
+    public function campagnes(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Campagne::class, 'variete_id');
+    }
 }
