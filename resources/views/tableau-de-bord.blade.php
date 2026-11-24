@@ -33,6 +33,9 @@
                     <x-bouton :href="route('campagnes.index')" type="ghost">
                         {{ __('messages.campagne.titre') }}
                     </x-bouton>
+                    <x-bouton :href="route('incidents.index')" type="ghost">
+                        {{ __('messages.incident.titre') }}
+                    </x-bouton>
                 </div>
             </x-carte>
 
@@ -42,6 +45,12 @@
                 <div class="rz-actions">
                     <x-bouton :href="route('parcelles.index')" type="primary">
                         {{ __('messages.parcelle.titre') }}
+                    </x-bouton>
+                    <x-bouton :href="route('campagnes.index')" type="ghost">
+                        {{ __('messages.campagne.titre') }}
+                    </x-bouton>
+                    <x-bouton :href="route('incidents.index')" type="ghost">
+                        {{ __('messages.incident.titre') }}
                     </x-bouton>
                 </div>
             </x-carte>

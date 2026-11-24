@@ -36,14 +36,20 @@
         </div>
         <p class="rz-progress__label">{{ $pourcentage }} %</p>
 
-        @can('update', $campagne)
-            @if ($campagne->statut->value === 'active')
-                <form method="POST" action="{{ route('campagnes.cloturer', $campagne) }}" style="margin-top:1rem">
-                    @csrf @method('PATCH')
-                    <x-bouton type="danger">{{ __('messages.campagne.cloturer') }}</x-bouton>
-                </form>
-            @endif
-        @endcan
+        <div class="rz-actions">
+            <x-bouton :href="route('incidents.index')" type="ghost">
+                {{ __('messages.incident.titre') }}
+            </x-bouton>
+
+            @can('update', $campagne)
+                @if ($campagne->statut->value === 'active')
+                    <form method="POST" action="{{ route('campagnes.cloturer', $campagne) }}" style="display:inline">
+                        @csrf @method('PATCH')
+                        <x-bouton type="danger">{{ __('messages.campagne.cloturer') }}</x-bouton>
+                    </form>
+                @endif
+            @endcan
+        </div>
     </x-carte>
 
     @if ($campagne->statut->value === 'active' && in_array(auth()->user()->role?->value, ['responsable', 'technicien'], true))
@@ -56,6 +62,27 @@
                 <x-champ name="observation" type="textarea" :label="__('messages.irrigation.observation')" />
 
                 <x-bouton type="primary">{{ __('messages.irrigation.enregistrer') }}</x-bouton>
+            </form>
+        </x-carte>
+    @endif
+
+    @if ($campagne->statut->value === 'active' && auth()->user()->role?->value === 'technicien')
+        <x-carte :titre="__('messages.incident.nouveau')">
+            <form method="POST" action="{{ route('campagnes.incidents.store', $campagne) }}" class="rz-form">
+                @csrf
+
+                <x-champ name="type" type="select" :label="__('messages.incident.type')" required>
+                    <option value="">{{ __('messages.campagne.choisir') }}</option>
+                    <option value="cyclone" @selected(old('type') === 'cyclone')>{{ __('messages.incident.type_cyclone') }}</option>
+                    <option value="pyriculariose" @selected(old('type') === 'pyriculariose')>{{ __('messages.incident.type_pyriculariose') }}</option>
+                    <option value="autre" @selected(old('type') === 'autre')>{{ __('messages.incident.type_autre') }}</option>
+                </x-champ>
+
+                <x-champ name="gravite" type="number" min="1" max="5" :label="__('messages.incident.gravite')" required />
+                <x-champ name="description" type="textarea" :label="__('messages.incident.description')" required />
+                <x-champ name="date_incident" type="date" :label="__('messages.incident.date')" required />
+
+                <x-bouton type="primary">{{ __('messages.incident.declarer') }}</x-bouton>
             </form>
         </x-carte>
     @endif

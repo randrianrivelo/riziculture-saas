@@ -51,12 +51,13 @@
                            class="rz-nav-link {{ request()->routeIs('parcelles.*') ? 'rz-nav-link--active' : '' }}">
                             {{ __('messages.parcelle.titre') }}
                         </a>
-                    @endif
-
-                    @if (in_array(auth()->user()->role?->value, ['responsable', 'technicien'], true))
                         <a href="{{ route('campagnes.index') }}"
-                        class="rz-nav-link {{ request()->routeIs('campagnes.*') ? 'rz-nav-link--active' : '' }}">
+                           class="rz-nav-link {{ request()->routeIs('campagnes.*') ? 'rz-nav-link--active' : '' }}">
                             {{ __('messages.campagne.titre') }}
+                        </a>
+                        <a href="{{ route('incidents.index') }}"
+                           class="rz-nav-link {{ request()->routeIs('incidents.*') ? 'rz-nav-link--active' : '' }}">
+                            {{ __('messages.incident.titre') }}
                         </a>
                     @endif
 

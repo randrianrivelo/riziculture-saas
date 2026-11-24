@@ -99,3 +99,15 @@ Route::middleware(['auth', 'role:responsable'])
         Route::patch('techniciens/{technicien}/actif', [\App\Http\Controllers\Responsable\TechnicienController::class, 'toggleActif'])
             ->name('techniciens.actif');
     });
+
+// Incidents
+Route::middleware(['auth'])->group(function () {
+    Route::get('incidents', [\App\Http\Controllers\IncidentController::class, 'index'])
+        ->name('incidents.index');
+    Route::post('campagnes/{campagne}/incidents', [\App\Http\Controllers\IncidentController::class, 'store'])
+        ->middleware('role:technicien')
+        ->name('campagnes.incidents.store');
+    Route::patch('incidents/{incident}/decider', [\App\Http\Controllers\IncidentController::class, 'decider'])
+        ->middleware('role:responsable')
+        ->name('incidents.decider');
+});
