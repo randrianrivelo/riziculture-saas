@@ -13,6 +13,9 @@
                 <x-bouton :href="route('admin.users.index')" type="ghost">
                     {{ __('messages.admin.utilisateurs') }}
                 </x-bouton>
+                <x-bouton :href="route('responsable.techniciens.index')" type="primary">
+                    {{ __('messages.technicien.titre') }}
+                </x-bouton>
             </x-carte>
         @elseif (auth()->user()->role?->value === 'responsable')
             <x-carte :titre="__('messages.dashboard.bienvenue_responsable')">

@@ -32,6 +32,13 @@
                         </a>
                     @endif
 
+                    @if (auth()->user()->role?->value === 'responsable')
+                        <a href="{{ route('responsable.techniciens.index') }}"
+                            class="rz-nav-link {{ request()->routeIs('responsable.techniciens.*') ? 'rz-nav-link--active' : '' }}">
+                                {{ __('messages.technicien.titre') }}
+                        </a>
+                    @endif
+
                     <span class="rz-header__user">
                         {{ auth()->user()->nom }}
                         ({{ auth()->user()->role?->libelle() }})

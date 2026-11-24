@@ -28,3 +28,22 @@ Route::middleware(['auth', 'role:administrateur'])->prefix('admin')->name('admin
     Route::patch('utilisateurs/{user}/role', [UserController::class, 'changeRole'])->name('users.role');
     Route::patch('utilisateurs/{user}/actif', [UserController::class, 'toggleActif'])->name('users.actif');
 });
+
+// Espace responsable
+Route::middleware(['auth', 'role:responsable'])
+    ->prefix('responsable')
+    ->name('responsable.')
+    ->group(function () {
+        Route::get('techniciens', [\App\Http\Controllers\Responsable\TechnicienController::class, 'index'])
+            ->name('techniciens.index');
+        Route::get('techniciens/creer', [\App\Http\Controllers\Responsable\TechnicienController::class, 'create'])
+            ->name('techniciens.create');
+        Route::post('techniciens', [\App\Http\Controllers\Responsable\TechnicienController::class, 'store'])
+            ->name('techniciens.store');
+        Route::get('techniciens/{technicien}/modifier', [\App\Http\Controllers\Responsable\TechnicienController::class, 'edit'])
+            ->name('techniciens.edit');
+        Route::put('techniciens/{technicien}', [\App\Http\Controllers\Responsable\TechnicienController::class, 'update'])
+            ->name('techniciens.update');
+        Route::patch('techniciens/{technicien}/actif', [\App\Http\Controllers\Responsable\TechnicienController::class, 'toggleActif'])
+            ->name('techniciens.actif');
+    });

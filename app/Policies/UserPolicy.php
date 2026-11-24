@@ -17,7 +17,6 @@ class UserPolicy
             return true;
         }
 
-        // Responsable : uniquement les techniciens de SA exploitation
         return $user->role?->value === 'responsable'
             && $target->role?->value === 'technicien'
             && $target->exploitation_id === $user->exploitation_id;
@@ -31,5 +30,14 @@ class UserPolicy
     public function update(User $user, User $target): bool
     {
         return $this->view($user, $target);
+    }
+
+    /**
+     * Le responsable ne peut créer QUE des techniciens de SON exploitation.
+     * Le rôle cible est vérifié côté contrôleur, pas ici.
+     */
+    public function createTechnicien(User $user): bool
+    {
+        return $user->role?->value === 'responsable';
     }
 }
