@@ -2,29 +2,29 @@
 
 namespace App\Providers;
 
+use App\Events\DonneesExploitationModifiees;
+use App\Events\IncidentValidated;
+use App\Events\StockCritical;
+use App\Listeners\EnvoyerNotificationStockCritique;
+use App\Listeners\InvaliderCacheTableauDeBord;
+use App\Listeners\JournaliserIncidentValide;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
         //
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
-{
-    \Illuminate\Support\Facades\Event::listen(
-        \App\Events\IncidentValidated::class,
-        \App\Listeners\JournaliserIncidentValide::class
-    );
+    {
+        Event::listen(IncidentValidated::class, JournaliserIncidentValide::class);
+        Event::listen(StockCritical::class, EnvoyerNotificationStockCritique::class);
+        Event::listen(DonneesExploitationModifiees::class, InvaliderCacheTableauDeBord::class);
 
-    // Empêche le lazy loading en dev pour repérer les N+1
-    \Illuminate\Database\Eloquent\Model::preventLazyLoading(! app()->isProduction());
-}
+        // Empêche le lazy loading en dev (repère les N+1)
+        \Illuminate\Database\Eloquent\Model::preventLazyLoading(! app()->isProduction());
+    }
 }

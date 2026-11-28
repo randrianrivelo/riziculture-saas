@@ -14,7 +14,7 @@ Route::post('/deconnexion', [AuthController::class, 'logout'])
     ->middleware('auth')->name('logout');
 
 // Tableau de bord
-Route::get('/tableau-de-bord', fn () => view('tableau-de-bord'))
+Route::get('/tableau-de-bord', \App\Http\Controllers\TableauDeBordController::class)
     ->middleware('auth')->name('tableau-de-bord');
 
 // Parcelles : preuve d'isolation (CRUD au Sprint 2)
@@ -110,4 +110,56 @@ Route::middleware(['auth'])->group(function () {
     Route::patch('incidents/{incident}/decider', [\App\Http\Controllers\IncidentController::class, 'decider'])
         ->middleware('role:responsable')
         ->name('incidents.decider');
+});
+
+// Stocks (intrants + mouvements)
+Route::middleware(['auth'])->group(function () {
+    Route::get('intrants', [\App\Http\Controllers\IntrantController::class, 'index'])
+        ->name('intrants.index');
+    Route::get('intrants/creer', [\App\Http\Controllers\IntrantController::class, 'create'])
+        ->middleware('role:responsable')
+        ->name('intrants.create');
+    Route::post('intrants', [\App\Http\Controllers\IntrantController::class, 'store'])
+        ->middleware('role:responsable')
+        ->name('intrants.store');
+    Route::get('intrants/{intrant}', [\App\Http\Controllers\IntrantController::class, 'show'])
+        ->name('intrants.show');
+    Route::post('intrants/{intrant}/mouvements', [\App\Http\Controllers\MouvementStockController::class, 'store'])
+        ->middleware('role:responsable,technicien')
+        ->name('intrants.mouvements.store');
+});
+
+// Récoltes
+Route::middleware(['auth'])->group(function () {
+    Route::get('recoltes', [\App\Http\Controllers\RecolteController::class, 'index'])
+        ->name('recoltes.index');
+    Route::post('campagnes/{campagne}/recoltes', [\App\Http\Controllers\RecolteController::class, 'store'])
+        ->middleware('role:responsable,technicien')
+        ->name('campagnes.recoltes.store');
+});
+
+// Finances
+Route::middleware(['auth', 'role:responsable'])->group(function () {
+    Route::get('finances', [\App\Http\Controllers\TransactionFinanciereController::class, 'index'])
+        ->name('finances.index');
+    Route::get('finances/creer', [\App\Http\Controllers\TransactionFinanciereController::class, 'create'])
+        ->name('finances.create');
+    Route::post('finances', [\App\Http\Controllers\TransactionFinanciereController::class, 'store'])
+        ->name('finances.store');
+});
+
+// Notifications (tous les rôles authentifiés)
+Route::middleware(['auth'])->group(function () {
+    Route::get('notifications', [\App\Http\Controllers\NotificationController::class, 'index'])
+        ->name('notifications.index');
+    Route::patch('notifications/{id}/lue', [\App\Http\Controllers\NotificationController::class, 'marquerLue'])
+        ->name('notifications.lue');
+    Route::patch('notifications/tout-lues', [\App\Http\Controllers\NotificationController::class, 'toutMarquerLues'])
+        ->name('notifications.tout_lues');
+});
+
+// Supervision (admin uniquement)
+Route::middleware(['auth', 'role:administrateur'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('supervision', [\App\Http\Controllers\Admin\SupervisionController::class, 'index'])
+        ->name('supervision.index');
 });

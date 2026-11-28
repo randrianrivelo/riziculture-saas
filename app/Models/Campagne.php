@@ -60,4 +60,5 @@ class Campagne extends Model
     {
         return $this->hasMany(Incident::class);
     }
+    
 }

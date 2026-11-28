@@ -29,4 +29,8 @@ class JournalAudit extends Model
         static::updating(fn () => throw new LogicException('Le journal d\'audit est immuable.'));
         static::deleting(fn () => throw new LogicException('Le journal d\'audit est immuable.'));
     }
+    public function user(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
 }
