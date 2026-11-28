@@ -166,3 +166,10 @@ Chaque migration, Policy, transaction et test est commenté en français et **ex
 - **Irrigation (US16)** : verrou `lockForUpdate` sur la campagne, calcul `bcadd`, refus si dépassement du budget d'eau.
 - **Incidents (US19, US20)** : déclaration technicien, décision responsable, événement `IncidentValidated` après commit.
 
+## Sprint 4 — fonctionnalités
+
+- **Tableau de bord (US27)** : agrégation par exploitation (campagnes actives, eau, récoltes, marges, alertes stock, activités récentes). Cache 5 min invalidé par `DonneesExploitationModifiees`.
+- **Météo (US28)** : `MeteoService` appelle Open-Meteo (gratuit, sans clé). Fallback `source = secours` si l'API échoue.
+- **Notifications (US29)** : page `/notifications`, compteur non-lu dans le header, marquer comme lu / tout lire. Listener `StockCritical` → notification database aux responsables.
+- **Supervision (US30)** : page `/admin/supervision` réservée à l'administrateur (stats plateforme, dernières connexions).
+- **`preventLazyLoading`** activé en dev pour repérer les N+1.
