@@ -23,6 +23,10 @@
 
                     {{-- ===== Administrateur ===== --}}
                     @if (auth()->user()->role?->value === 'administrateur')
+                        <a href="{{ route('admin.supervision.index') }}"
+                           class="rz-nav-link {{ request()->routeIs('admin.supervision.*') ? 'rz-nav-link--active' : '' }}">
+                            {{ __('messages.supervision.titre') }}
+                        </a>
                         <a href="{{ route('admin.exploitations.index') }}"
                            class="rz-nav-link {{ request()->routeIs('admin.exploitations.*') ? 'rz-nav-link--active' : '' }}">
                             {{ __('messages.admin.exploitations') }}
@@ -59,7 +63,33 @@
                            class="rz-nav-link {{ request()->routeIs('incidents.*') ? 'rz-nav-link--active' : '' }}">
                             {{ __('messages.incident.titre') }}
                         </a>
+                        <a href="{{ route('intrants.index') }}"
+                           class="rz-nav-link {{ request()->routeIs('intrants.*') ? 'rz-nav-link--active' : '' }}">
+                            {{ __('messages.intrant.titre') }}
+                        </a>
+                        <a href="{{ route('recoltes.index') }}"
+                           class="rz-nav-link {{ request()->routeIs('recoltes.*') ? 'rz-nav-link--active' : '' }}">
+                            {{ __('messages.recolte.titre') }}
+                        </a>
                     @endif
+
+                    {{-- ===== Responsable uniquement ===== --}}
+                    @if (auth()->user()->role?->value === 'responsable')
+                        <a href="{{ route('finances.index') }}"
+                           class="rz-nav-link {{ request()->routeIs('finances.*') ? 'rz-nav-link--active' : '' }}">
+                            {{ __('messages.finance.titre') }}
+                        </a>
+                    @endif
+
+                    {{-- Notifications --}}
+                    <a href="{{ route('notifications.index') }}"
+                       class="rz-nav-link {{ request()->routeIs('notifications.*') ? 'rz-nav-link--active' : '' }}">
+                        {{ __('messages.notification.titre') }}
+                        @php $nonLues = auth()->user()->unreadNotifications->count(); @endphp
+                        @if ($nonLues > 0)
+                            <span class="rz-badge rz-badge--danger">{{ $nonLues }}</span>
+                        @endif
+                    </a>
 
                     <span class="rz-header__user">
                         {{ auth()->user()->nom }}
