@@ -13,15 +13,18 @@ class MouvementStock extends Model
 {
     use HasFactory, BelongsToExploitation;
 
+    protected $table = 'mouvements_stock';
+
     public $timestamps = false;
 
     protected $fillable = [
-        'exploitation_id', 'intrant_id', 'campagne_id', 'user_id', 'type', 'quantite', 'motif', 'date_mouvement',
+        'exploitation_id', 'intrant_id', 'campagne_id', 'user_id', 'type', 'sens', 'quantite', 'motif', 'date_mouvement',
     ];
 
     protected $casts = [
         'type'           => TypeMouvement::class,
         'quantite'       => 'decimal:3',
+        'sens'           => 'integer',
         'date_mouvement' => 'date',
         'created_at'     => 'datetime',
     ];

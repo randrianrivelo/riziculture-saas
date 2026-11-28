@@ -7,11 +7,18 @@ use App\Enums\Role;
 use App\Enums\StatutCampagne;
 use App\Enums\StatutIncident;
 use App\Enums\TypeIncident;
+use App\Enums\TypeIntrant;
+use App\Enums\TypeTransaction;
+use App\Models\Activite;
 use App\Models\Campagne;
 use App\Models\Exploitation;
 use App\Models\Incident;
+use App\Models\Intrant;
 use App\Models\Irrigation;
+use App\Models\MouvementStock;
 use App\Models\Parcelle;
+use App\Models\Recolte;
+use App\Models\TransactionFinanciere;
 use App\Models\User;
 use App\Models\VarieteRiz;
 use Illuminate\Database\Seeder;
@@ -22,7 +29,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // ============================================================
-        // 1. Administrateur de la plateforme (exploitation_id = null)
+        // 1. Administrateur de la plateforme
         // ============================================================
         User::factory()->administrateur()->create([
             'nom'      => 'Admin Plateforme',
@@ -31,7 +38,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // ============================================================
-        // 2. Référentiel des variétés — DONNÉES DE DÉMONSTRATION
+        // 2. Référentiel des variétés
         // ============================================================
         $varietes = [
             ['nom' => 'X265', 'cycle_jours' => 120, 'rendement_reference' => 4.50],
@@ -50,7 +57,7 @@ class DatabaseSeeder extends Seeder
         }
 
         // ============================================================
-        // 3. Deux exploitations fictives en Analamanga
+        // 3. Deux exploitations fictives
         // ============================================================
         $noms = [
             'DONNÉES DE DÉMONSTRATION — Rizières d\'Antananarivo',
@@ -104,10 +111,9 @@ class DatabaseSeeder extends Seeder
                 ]);
             }
 
-            // 2 campagnes par exploitation : 1 active + 1 terminée
+            // 2 campagnes : 1 active + 1 terminée
             $variete = VarieteRiz::inRandomOrder()->first();
 
-            // Campagne active sur la parcelle 1
             $campagneActive = Campagne::create([
                 'exploitation_id' => $exploitation->id,
                 'parcelle_id'     => $parcelles[0]->id,
@@ -119,7 +125,6 @@ class DatabaseSeeder extends Seeder
                 'budget_eau_m3'   => 500.00,
             ]);
 
-            // Campagne terminée sur la parcelle 2
             $campagneTerminee = Campagne::create([
                 'exploitation_id' => $exploitation->id,
                 'parcelle_id'     => $parcelles[1]->id,
@@ -132,7 +137,7 @@ class DatabaseSeeder extends Seeder
                 'budget_eau_m3'   => 400.00,
             ]);
 
-            // Irrigations sur la campagne active (budget 500 m³)
+            // Irrigations
             Irrigation::create([
                 'exploitation_id' => $exploitation->id,
                 'campagne_id'     => $campagneActive->id,
@@ -150,7 +155,7 @@ class DatabaseSeeder extends Seeder
                 'observation'     => 'DONNÉES DE DÉMONSTRATION',
             ]);
 
-            // 2 incidents sur la campagne active : 1 en attente + 1 validé
+            // Incidents
             Incident::create([
                 'exploitation_id' => $exploitation->id,
                 'campagne_id'     => $campagneActive->id,
@@ -161,7 +166,6 @@ class DatabaseSeeder extends Seeder
                 'date_incident'   => now()->subDays(5)->toDateString(),
                 'statut'          => StatutIncident::EnAttente,
             ]);
-
             Incident::create([
                 'exploitation_id' => $exploitation->id,
                 'campagne_id'     => $campagneActive->id,
@@ -173,6 +177,121 @@ class DatabaseSeeder extends Seeder
                 'date_incident'   => now()->subDays(15)->toDateString(),
                 'statut'          => StatutIncident::Valide,
                 'date_decision'   => now()->subDays(14),
+            ]);
+
+            // Intrants (Sprint 3)
+            $intrantEngrais = Intrant::create([
+                'exploitation_id' => $exploitation->id,
+                'nom'             => 'DONNÉES DE DÉMONSTRATION — Engrais NPK',
+                'type'            => TypeIntrant::Engrais,
+                'unite'           => 'kg',
+                'stock_actuel'    => 0,
+                'seuil_critique'  => 20.000,
+                'actif'           => true,
+            ]);
+            MouvementStock::create([
+                'exploitation_id' => $exploitation->id,
+                'intrant_id'      => $intrantEngrais->id,
+                'campagne_id'     => null,
+                'user_id'         => $responsable->id,
+                'type'            => 'initial',
+                'sens'            => 1,
+                'quantite'        => 100.000,
+                'motif'           => 'Stock initial de démonstration',
+                'date_mouvement'  => now()->subDays(60)->toDateString(),
+            ]);
+            $intrantEngrais->stock_actuel = 100.000;
+            $intrantEngrais->save();
+
+            $intrantSemence = Intrant::create([
+                'exploitation_id' => $exploitation->id,
+                'nom'             => 'DONNÉES DE DÉMONSTRATION — Semence X265',
+                'type'            => TypeIntrant::Semence,
+                'unite'           => 'kg',
+                'stock_actuel'    => 0,
+                'seuil_critique'  => 10.000,
+                'actif'           => true,
+            ]);
+            MouvementStock::create([
+                'exploitation_id' => $exploitation->id,
+                'intrant_id'      => $intrantSemence->id,
+                'campagne_id'     => null,
+                'user_id'         => $responsable->id,
+                'type'            => 'initial',
+                'sens'            => 1,
+                'quantite'        => 40.000,
+                'motif'           => 'Stock initial de démonstration',
+                'date_mouvement'  => now()->subDays(60)->toDateString(),
+            ]);
+            $intrantSemence->stock_actuel = 40.000;
+            $intrantSemence->save();
+
+            // Consommation d'engrais sur la campagne active
+            MouvementStock::create([
+                'exploitation_id' => $exploitation->id,
+                'intrant_id'      => $intrantEngrais->id,
+                'campagne_id'     => $campagneActive->id,
+                'user_id'         => $techniciens[0]->id,
+                'type'            => 'consommation',
+                'sens'            => -1,
+                'quantite'        => 15.000,
+                'motif'           => 'Épandage de démonstration',
+                'date_mouvement'  => now()->subDays(5)->toDateString(),
+            ]);
+            $intrantEngrais->stock_actuel = 85.000;
+            $intrantEngrais->save();
+
+            // Récolte sur la campagne terminée
+            Recolte::create([
+                'exploitation_id' => $exploitation->id,
+                'campagne_id'     => $campagneTerminee->id,
+                'user_id'         => $techniciens[0]->id,
+                'quantite_kg'     => 1250.00,
+                'date_recolte'    => now()->subDays(26)->toDateString(),
+                'qualite'         => 'DONNÉES DE DÉMONSTRATION — bonne',
+            ]);
+
+            // Finances
+            TransactionFinanciere::create([
+                'exploitation_id'     => $exploitation->id,
+                'campagne_id'         => $campagneActive->id,
+                'user_id'             => $responsable->id,
+                'type'                => TypeTransaction::Depense,
+                'categorie'           => 'intrants',
+                'montant'             => 250000.00,
+                'note_confidentielle' => 'DONNÉES DE DÉMONSTRATION — achat engrais',
+                'date_operation'      => now()->subDays(40)->toDateString(),
+            ]);
+            TransactionFinanciere::create([
+                'exploitation_id'     => $exploitation->id,
+                'campagne_id'         => $campagneTerminee->id,
+                'user_id'             => $responsable->id,
+                'type'                => TypeTransaction::Recette,
+                'categorie'           => 'vente_recolte',
+                'montant'             => 800000.00,
+                'note_confidentielle' => 'DONNÉES DE DÉMONSTRATION — vente récolte',
+                'date_operation'      => now()->subDays(20)->toDateString(),
+            ]);
+            TransactionFinanciere::create([
+                'exploitation_id'     => $exploitation->id,
+                'campagne_id'         => null,
+                'user_id'             => $responsable->id,
+                'type'                => TypeTransaction::Depense,
+                'categorie'           => 'main_oeuvre',
+                'montant'             => 150000.00,
+                'note_confidentielle' => null,
+                'date_operation'      => now()->subDays(10)->toDateString(),
+            ]);
+
+            // Activités (table déjà prévue au Sprint 1)
+            Activite::create([
+                'exploitation_id' => $exploitation->id,
+                'campagne_id'     => $campagneActive->id,
+                'user_id'         => $techniciens[0]->id,
+                'type'            => 'traitement',
+                'description'     => 'DONNÉES DE DÉMONSTRATION — traitement préventif',
+                'cout'            => 50000.00,
+                'date_activite'   => now()->subDays(8)->toDateString(),
             ]);
         }
     }
