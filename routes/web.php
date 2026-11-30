@@ -158,6 +158,15 @@ Route::middleware(['auth'])->group(function () {
         ->name('notifications.tout_lues');
 });
 
+// Estimations
+Route::middleware(['auth'])->group(function () {
+    Route::get('campagnes/{campagne}/estimation', [\App\Http\Controllers\EstimationController::class, 'show'])
+        ->name('estimations.show');
+    Route::post('campagnes/{campagne}/estimation/recalculer', [\App\Http\Controllers\EstimationController::class, 'recalculer'])
+        ->middleware('role:responsable')
+        ->name('estimations.recalculer');
+});
+
 // Supervision (admin uniquement)
 Route::middleware(['auth', 'role:administrateur'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('supervision', [\App\Http\Controllers\Admin\SupervisionController::class, 'index'])

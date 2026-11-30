@@ -8,6 +8,7 @@ use App\Events\StockCritical;
 use App\Listeners\EnvoyerNotificationStockCritique;
 use App\Listeners\InvaliderCacheTableauDeBord;
 use App\Listeners\JournaliserIncidentValide;
+use App\Listeners\RecalculerEstimation;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 
@@ -21,10 +22,10 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Event::listen(IncidentValidated::class, JournaliserIncidentValide::class);
+        Event::listen(IncidentValidated::class, RecalculerEstimation::class);
         Event::listen(StockCritical::class, EnvoyerNotificationStockCritique::class);
         Event::listen(DonneesExploitationModifiees::class, InvaliderCacheTableauDeBord::class);
 
-        // Empêche le lazy loading en dev (repère les N+1)
         \Illuminate\Database\Eloquent\Model::preventLazyLoading(! app()->isProduction());
     }
 }
