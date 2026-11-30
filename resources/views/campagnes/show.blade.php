@@ -43,6 +43,9 @@
             <x-bouton :href="route('recoltes.index')" type="ghost">
                 {{ __('messages.recolte.titre') }}
             </x-bouton>
+            <x-bouton :href="route('estimations.show', $campagne)" type="ghost">
+                {{ __('messages.estimation.titre') }}
+            </x-bouton>
 
             @can('update', $campagne)
                 @if ($campagne->statut->value === 'active')

@@ -370,3 +370,64 @@ body.rz-body {
     color: #6b7280;
     min-width: 80px;
 }
+
+/* Estimation */
+.rz-estimation {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+.rz-estimation__valeur {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--rz-primary);
+}
+.rz-estimation__bornes {
+    font-size: .9rem;
+    color: #6b7280;
+    margin-top: .25rem;
+}
+.rz-estimation__statut {
+    margin-top: .75rem;
+}
+
+/* Barre fourchette */
+.rz-estimation__barre {
+    position: relative;
+    height: 1.5rem;
+    background: #e5e7eb;
+    border-radius: .75rem;
+    margin: 1rem 0;
+    overflow: hidden;
+}
+.rz-estimation__barre-basse {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 20%;
+    background: #fca5a5;
+}
+.rz-estimation__barre-haute {
+    position: absolute;
+    left: 20%;
+    top: 0;
+    height: 100%;
+    width: 60%;
+    background: #86efac;
+}
+.rz-estimation__barre-marqueur {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    height: 100%;
+    width: 2px;
+    background: var(--rz-primary);
+}
+
+.rz-pre {
+    background: #f9fafb;
+    padding: 1rem;
+    border-radius: .375rem;
+    font-size: .8rem;
+    overflow-x: auto;
+}
