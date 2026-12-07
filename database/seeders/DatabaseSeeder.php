@@ -40,10 +40,14 @@ class DatabaseSeeder extends Seeder
         // ============================================================
         // 2. Référentiel des variétés
         // ============================================================
+        // 2. Référentiel des variétés
         $varietes = [
             ['nom' => 'X265', 'cycle_jours' => 120, 'rendement_reference' => 4.50],
             ['nom' => 'FOFIFA 160', 'cycle_jours' => 130, 'rendement_reference' => 5.20],
             ['nom' => 'Makalioka 34', 'cycle_jours' => 110, 'rendement_reference' => 3.80],
+            ['nom' => 'Tsipala 125', 'cycle_jours' => 115, 'rendement_reference' => 4.20],
+            ['nom' => 'Latsika', 'cycle_jours' => 140, 'rendement_reference' => 4.00],
+            ['nom' => 'Rojofotsy', 'cycle_jours' => 105, 'rendement_reference' => 3.50],
         ];
 
         foreach ($varietes as $v) {

@@ -9,6 +9,8 @@
             </x-bouton>
         </div>
 
+        <x-barre-recherche :route="route('responsable.techniciens.index')" placeholder="Rechercher par nom ou email..." />
+
         <x-tableau :entetes="[
             __('messages.technicien.nom'),
             __('messages.technicien.email'),

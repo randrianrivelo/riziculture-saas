@@ -14,7 +14,8 @@ class Incident extends Model
     use HasFactory, BelongsToExploitation;
 
     protected $fillable = [
-        'exploitation_id', 'campagne_id', 'declare_par', 'type', 'gravite', 'description', 'date_incident',
+        'exploitation_id', 'campagne_id', 'declare_par', 'valide_par', 'type', 'gravite', 'description', 'date_incident',
+        'statut', 'date_decision',
     ];
     protected $casts = [
         'type'          => TypeIncident::class,

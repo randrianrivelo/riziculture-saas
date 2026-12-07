@@ -19,14 +19,23 @@ class TechnicienController extends Controller
 {
     use AuthorizesRequests;
 
-    public function index(): View
+    public function index(Request $request): View
     {
+        $search = $request->input('search');
+
         $techniciens = User::where('exploitation_id', auth()->user()->exploitation_id)
             ->where('role', Role::Technicien)
+            ->when($search, function ($query, $search) {
+                $query->where(function ($subQuery) use ($search) {
+                    $subQuery->where('nom', 'like', "%{$search}%")
+                        ->orWhere('email', 'like', "%{$search}%");
+                });
+            })
             ->orderBy('nom')
-            ->paginate(15);
+            ->paginate(15)
+            ->withQueryString();
 
-        return view('responsable.techniciens.index', compact('techniciens'));
+        return view('responsable.techniciens.index', compact('techniciens', 'search'));
     }
 
     public function create(): View

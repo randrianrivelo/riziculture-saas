@@ -13,10 +13,22 @@ use Illuminate\View\View;
 
 class UserController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $users = User::with('exploitation')->orderBy('nom')->paginate(20);
-        return view('admin.users.index', compact('users'));
+        $search = $request->input('search');
+
+        $users = User::with('exploitation')
+            ->when($search, function ($query, $search) {
+                $query->where(function ($subQuery) use ($search) {
+                    $subQuery->where('nom', 'like', "%{$search}%")
+                        ->orWhere('email', 'like', "%{$search}%");
+                });
+            })
+            ->orderBy('nom')
+            ->paginate(20)
+            ->withQueryString();
+
+        return view('admin.users.index', compact('users', 'search'));
     }
 
     public function changeRole(Request $request, User $user): RedirectResponse

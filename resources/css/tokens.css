@@ -1,0 +1,65 @@
+:root {
+    --rz-bg: #ffffff;
+    --rz-surface: #ffffff;
+    --rz-text: #2d4a3a;
+    --rz-heading: #1f3a2c;
+    --rz-muted: #4a6355;
+    --rz-primary: #2f6a49;
+    --rz-on-primary: #ffffff;
+    --rz-accent-text: #2f6a49;
+    --rz-mist: #e8f2ea;
+    --rz-border: #dcebe0;
+    --rz-field-bg: #f6faf7;
+    --rz-field-border: #d3e3d8;
+    --rz-glass-nav: rgba(255,255,255,0.84);
+    --rz-glass-panel: rgba(255,255,255,0.74);
+    --rz-glass-card: rgba(255,255,255,0.86);
+    --rz-glass-border: rgba(255,255,255,0.85);
+    --rz-footer-bg: #234a37;
+    --rz-footer-text: #cfe3d6;
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    --rz-bg: #0e1a14;
+    --rz-surface: #13241b;
+    --rz-text: #e8f1ec;
+    --rz-heading: #f2f8f4;
+    --rz-muted: #a9c2b3;
+    --rz-primary: #58a97f;
+    --rz-on-primary: #07140d;
+    --rz-accent-text: #8fd1a8;
+    --rz-mist: rgba(255,255,255,0.08);
+    --rz-border: rgba(255,255,255,0.12);
+    --rz-field-bg: rgba(255,255,255,0.06);
+    --rz-field-border: rgba(255,255,255,0.16);
+    --rz-glass-nav: rgba(14,26,20,0.80);
+    --rz-glass-panel: rgba(14,26,20,0.66);
+    --rz-glass-card: rgba(16,30,23,0.78);
+    --rz-glass-border: rgba(255,255,255,0.14);
+    --rz-footer-bg: #09120d;
+    --rz-footer-text: #a9c2b3;
+    color-scheme: dark;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+
+.rz-theme-vt .rz-hero__video,
+.rz-theme-vt .rz-login-video-bg video { transition: none !important; }
+
+.rz-theme-anim *:not(video),
+.rz-theme-anim *:not(video)::before,
+.rz-theme-anim *:not(video)::after {
+    transition: background-color .45s ease, color .45s ease, border-color .45s ease,
+                box-shadow .45s ease, fill .45s ease, stroke .45s ease !important;
+}
+
+#theme-toggle svg { transition: transform .5s cubic-bezier(.4,0,.2,1); }
+#theme-toggle:active svg { transform: rotate(180deg) scale(.85); }
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

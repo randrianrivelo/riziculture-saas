@@ -9,6 +9,8 @@
             </x-bouton>
         </div>
 
+        <x-barre-recherche :route="route('admin.varietes.index')" placeholder="Rechercher une variété..." />
+
         <x-tableau :entetes="[
             __('messages.variete.nom'),
             __('messages.variete.cycle'),

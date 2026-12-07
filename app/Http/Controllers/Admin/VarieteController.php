@@ -14,10 +14,16 @@ use Illuminate\View\View;
 
 class VarieteController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $varietes = VarieteRiz::orderBy('nom')->paginate(20);
-        return view('admin.varietes.index', compact('varietes'));
+        $search = $request->input('search');
+
+        $varietes = VarieteRiz::when($search, fn ($query, $value) => $query->where('nom', 'like', "%{$value}%"))
+            ->orderBy('nom')
+            ->paginate(20)
+            ->withQueryString();
+
+        return view('admin.varietes.index', compact('varietes', 'search'));
     }
 
     public function create(): View

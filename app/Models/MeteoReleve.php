@@ -14,12 +14,14 @@ class MeteoReleve extends Model
     protected $table = 'meteo_releves';
 
     protected $fillable = [
-        'exploitation_id', 'date_releve', 'temperature_moy', 'pluie_mm', 'source',
+        'date_releve', 'temperature_moy', 'pluie_mm', 'weather_code', 'source',
     ];
+
     protected $casts = [
         'date_releve'     => 'date',
         'temperature_moy' => 'decimal:2',
         'pluie_mm'        => 'decimal:2',
+        'weather_code'    => 'integer',
         'source'          => SourceMeteo::class,
     ];
 }

@@ -1,0 +1,82 @@
+/* =========================================
+   COMPOSANTS RÉUTILISABLES
+   ========================================= */
+
+/* Cartes */
+.rz-card {
+    background: var(--rz-surface); border: 1px solid var(--rz-border); border-radius: 16px;
+    padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+}
+.rz-card__title {
+    font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600;
+    color: var(--rz-heading); margin-top: 0; margin-bottom: 16px;
+    display: flex; align-items: center; justify-content: space-between;
+}
+
+/* Boutons (sans soulignement) */
+.rz-btn {
+    display: inline-flex; align-items: center; justify-content: center; padding: 8px 16px;
+    border-radius: 8px; font-size: 13px; font-weight: 500; font-family: 'Inter', sans-serif;
+    transition: all 0.2s ease; cursor: pointer; border: 1px solid transparent; gap: 6px;
+    text-decoration: none !important;
+}
+.rz-btn--primary { background: var(--rz-primary); color: var(--rz-on-primary); border-color: var(--rz-primary); }
+.rz-btn--primary:hover { background: #245c3a; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(47, 106, 73, 0.3); }
+.rz-btn--ghost { background: transparent; color: var(--rz-text); border-color: var(--rz-border); }
+.rz-btn--ghost:hover { background: var(--rz-mist); color: var(--rz-primary); border-color: var(--rz-mist); }
+.rz-btn--danger { background: #ef4444; color: white; border-color: #ef4444; }
+.rz-btn--danger:hover { background: #dc2626; border-color: #dc2626; }
+
+/* Tableaux (sans soulignement) */
+.rz-table-wrapper { overflow-x: auto; border-radius: 12px; border: 1px solid var(--rz-border); background: var(--rz-surface); }
+.rz-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.rz-table th {
+    background: var(--rz-mist); color: var(--rz-primary); font-weight: 600;
+    text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--rz-border); white-space: nowrap;
+}
+.rz-table td { padding: 12px 16px; border-bottom: 1px solid var(--rz-border); color: var(--rz-text); vertical-align: middle; }
+.rz-table tbody tr:last-child td { border-bottom: none; }
+.rz-table tbody tr:hover { background: var(--rz-bg); }
+.rz-table a { text-decoration: none !important; color: var(--rz-primary); font-weight: 500; }
+.rz-table a:hover { text-decoration: underline; }
+
+/* Formulaires */
+.rz-form { display: flex; flex-direction: column; gap: 16px; max-width: 700px; }
+.rz-form-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-end; }
+.rz-form-row > * { flex: 1; min-width: 200px; }
+.rz-field { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+.rz-field__label { font-size: 12px; font-weight: 600; color: var(--rz-heading); }
+.rz-field__input {
+    padding: 10px 14px; border-radius: 8px; border: 1px solid var(--rz-field-border);
+    background: var(--rz-field-bg); color: var(--rz-text); font-size: 13px;
+    font-family: 'Inter', sans-serif; transition: all 0.2s ease;
+}
+.rz-field__input:focus { outline: none; border-color: var(--rz-primary); box-shadow: 0 0 0 3px rgba(47, 106, 73, 0.1); }
+.rz-field__error { color: #ef4444; font-size: 12px; margin-top: 2px; }
+.rz-field--checkbox { display: flex; flex-direction: row; align-items: center; gap: 8px; font-size: 13px; }
+
+/* Badges */
+.rz-badge { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; line-height: 1; }
+.rz-badge--success { background: #dcfce7; color: #166534; }
+.rz-badge--danger { background: #fee2e2; color: #991b1b; }
+.rz-badge--warning { background: #fef3c7; color: #92400e; }
+.rz-badge--neutre { background: #e5e7eb; color: #374151; }
+:root[data-theme="dark"] .rz-badge--success { background: rgba(22, 101, 52, 0.3); color: #86efac; }
+:root[data-theme="dark"] .rz-badge--danger { background: rgba(153, 27, 27, 0.3); color: #fca5a5; }
+:root[data-theme="dark"] .rz-badge--warning { background: rgba(146, 64, 14, 0.3); color: #fcd34d; }
+:root[data-theme="dark"] .rz-badge--neutre { background: rgba(55, 65, 81, 0.3); color: #d1d5db; }
+
+/* Alertes */
+.rz-alert { padding: 12px 16px; border-radius: 10px; margin-bottom: 20px; display: flex; align-items: flex-start; gap: 10px; font-size: 13px; }
+.rz-alert--success { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+.rz-alert--danger { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+.rz-alert--info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+.rz-alert--warning { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+
+/* Toolbar (en-tête de liste) */
+.rz-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.rz-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.rz-w-full { width: 100%; }
+
+/* Icônes Lucide (Taille par défaut) */
+svg.lucide, svg[data-lucide] { width: 1.2em; height: 1.2em; stroke-width: 2; flex-shrink: 0; vertical-align: middle; }

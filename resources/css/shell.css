@@ -1,0 +1,229 @@
+/* =========================================
+   SHELL — espace connecté (chargé en dernier)
+   ========================================= */
+:root { --rz-sidebar-w: 280px; --rz-topbar-h: 72px; }
+
+body.rz-app-body {
+    display: block; margin: 0; font-family: 'Inter', system-ui, sans-serif;
+    color: var(--rz-text); -webkit-font-smoothing: antialiased;
+}
+body.rz-app-body *, body.rz-app-body *::before, body.rz-app-body *::after { box-sizing: border-box; }
+html.rz-lock { overflow: hidden; }
+
+/* ---------- Icônes : remplace les classes Tailwind absentes ---------- */
+svg.w-3 { width: 12px; height: 12px; } svg.h-3 { height: 12px; }
+svg.w-4 { width: 16px; height: 16px; } svg.h-4 { height: 16px; }
+svg.w-5 { width: 20px; height: 20px; } svg.h-5 { height: 20px; }
+svg.w-6 { width: 24px; height: 24px; } svg.h-6 { height: 24px; }
+svg.w-8 { width: 32px; height: 32px; } svg.h-8 { height: 32px; }
+body.rz-app-body svg[class*="w-"] { flex-shrink: 0; }
+
+/* ---------- Barre latérale ---------- */
+body.rz-app-body .rz-sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0;
+    width: var(--rz-sidebar-w); height: 100dvh;
+    display: flex; flex-direction: column;
+    background: var(--rz-surface); border-right: 1px solid var(--rz-border);
+    z-index: 60; transition: transform .3s cubic-bezier(.4,0,.2,1);
+}
+.rz-sidebar__header { flex: 0 0 auto; height: var(--rz-topbar-h); display: flex; align-items: center; padding: 0 20px; border-bottom: 1px solid var(--rz-border); }
+.rz-sidebar .rz-nav__brand { display: flex; align-items: center; gap: 12px; min-width: 0; color: inherit; text-decoration: none; }
+.rz-sidebar .rz-nav__logo-icon { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: var(--rz-primary); color: var(--rz-on-primary); display: flex; align-items: center; justify-content: center; }
+.rz-sidebar .rz-nav__brand-text { display: flex; flex-direction: column; min-width: 0; }
+.rz-sidebar .rz-nav__brand-title { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 700; line-height: 1.05; color: var(--rz-heading); }
+.rz-sidebar .rz-nav__brand-sub { font-size: 11.5px; color: var(--rz-muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.rz-sidebar__nav { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 16px 14px; display: flex; flex-direction: column; gap: 4px; scrollbar-width: thin; }
+.rz-sidebar__footer { flex: 0 0 auto; padding: 12px 14px 16px; border-top: 1px solid var(--rz-border); display: flex; flex-direction: column; gap: 4px; }
+
+.rz-sidebar__link {
+    display: flex; align-items: center; gap: 12px;
+    width: 100%; padding: 11px 14px; border-radius: 12px;
+    font-size: 14.5px; font-weight: 500; line-height: 1.2;
+    color: var(--rz-text); text-decoration: none;
+    transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+.rz-sidebar__link > span:not(.rz-sidebar__badge) { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rz-sidebar__link svg { color: var(--rz-muted); transition: color .2s ease; }
+.rz-sidebar__link:hover { background: var(--rz-mist); color: var(--rz-primary); }
+.rz-sidebar__link:hover svg { color: var(--rz-primary); }
+.rz-sidebar__link--active { background: var(--rz-primary); color: var(--rz-on-primary) !important; font-weight: 600; box-shadow: 0 8px 20px rgba(47,106,73,.28); }
+.rz-sidebar__link--active svg, .rz-sidebar__link--active:hover svg { color: var(--rz-on-primary); }
+.rz-sidebar__link--active:hover { background: var(--rz-primary); }
+.rz-sidebar__badge { flex: 0 0 auto; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 999px; background: #e5484d; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+
+/* ---------- Zone principale ---------- */
+body.rz-app-body .rz-app-wrapper {
+    position: relative; z-index: 1;
+    margin-left: var(--rz-sidebar-w);
+    width: auto; min-height: 100dvh;
+    display: flex; flex-direction: column;
+}
+
+/* ---------- Barre du haut ---------- */
+body.rz-app-body .rz-app-topbar {
+    position: sticky; top: 0; z-index: 40;
+    height: var(--rz-topbar-h);
+    padding: 0 28px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    background: var(--rz-glass-nav);
+    border-bottom: 1px solid var(--rz-border);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.rz-app-topbar__left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.rz-app-topbar__right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.rz-topbar__title { margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; color: var(--rz-heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rz-topbar__burger { display: none; }
+
+.rz-icon-btn {
+    width: 44px; height: 44px; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid var(--rz-border); border-radius: 50%;
+    background: var(--rz-mist); color: var(--rz-text); cursor: pointer;
+    transition: background .2s ease, transform .3s ease, color .2s ease;
+}
+.rz-icon-btn:hover { background: var(--rz-border); color: var(--rz-primary); }
+#theme-toggle:hover { transform: rotate(18deg); }
+#theme-toggle:active svg { transform: rotate(180deg) scale(.85); }
+#theme-toggle svg { transition: transform .5s cubic-bezier(.4,0,.2,1); }
+
+.rz-topbar__logout { margin: 0; }
+.rz-logout-btn {
+    height: 44px; padding: 0 16px; display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--rz-border); border-radius: 999px;
+    background: var(--rz-surface); color: var(--rz-text);
+    font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.rz-logout-btn:hover { background: #fff1f2; border-color: #fecaca; color: #b42318; }
+:root[data-theme="dark"] .rz-logout-btn:hover { background: rgba(185,28,28,.14); border-color: rgba(248,113,113,.3); color: #fecaca; }
+
+/* ---------- Sélecteur de langue (drapeaux) ---------- */
+.rz-lang-switch { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--rz-mist); border: 1px solid var(--rz-border); }
+.rz-lang-btn { display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--rz-muted); text-decoration: none; transition: background .2s, color .2s; }
+.rz-lang-btn:hover { color: var(--rz-primary); }
+.rz-lang-btn--active { background: var(--rz-surface); color: var(--rz-primary); box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+.rz-flag { display: inline-block; width: 18px; height: 12px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.14); flex-shrink: 0; }
+.rz-flag--fr { background: linear-gradient(90deg, #0055a4 33.3%, #fff 33.3% 66.6%, #ef4135 66.6%); }
+.rz-flag--mg { background: linear-gradient(90deg, #fff 33.3%, transparent 33.3%), linear-gradient(180deg, #fc3d32 50%, #007e3a 50%); }
+
+/* ---------- Contenu ---------- */
+body.rz-app-body .rz-app-main { flex: 1 1 auto; width: 100%; max-width: 1480px; margin: 0 auto; padding: 28px; }
+
+.rz-form-row > .rz-btn, .rz-form-row > a.rz-btn, .rz-form-row > button { flex: 0 0 auto; align-self: flex-end; }
+.rz-form-row .rz-field { flex: 1 1 220px; min-width: 0; }
+.rz-toolbar { gap: 16px; flex-wrap: wrap; }
+.rz-table-wrapper, .rz-card { max-width: 100%; }
+
+/* ---------- Mobile / tablette ---------- */
+.rz-sidebar-backdrop { position: fixed; inset: 0; z-index: 55; background: rgba(7,19,13,.5); backdrop-filter: blur(2px); opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s ease; }
+.rz-sidebar-backdrop--show { opacity: 1; visibility: visible; }
+
+@media (max-width: 980px) {
+    body.rz-app-body .rz-sidebar { transform: translateX(-100%); box-shadow: none; }
+    body.rz-app-body .rz-sidebar.rz-sidebar--open { transform: none; box-shadow: 0 0 60px rgba(0,0,0,.35); }
+    body.rz-app-body .rz-app-wrapper { margin-left: 0; }
+    .rz-topbar__burger { display: inline-flex; }
+    body.rz-app-body .rz-app-topbar { padding: 0 16px; }
+    body.rz-app-body .rz-app-main { padding: 18px 14px; }
+    .rz-topbar__title { font-size: 21px; }
+}
+@media (max-width: 640px) {
+    .rz-logout-btn span, .rz-lang-btn span:last-child { display: none; }
+    .rz-logout-btn { width: 44px; padding: 0; justify-content: center; }
+    .rz-lang-btn { padding: 8px 10px; }
+}
+
+/* ---------- Transition clair / sombre (cercle) ---------- */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+.rz-theme-anim *:not(video), .rz-theme-anim *:not(video)::before, .rz-theme-anim *:not(video)::after {
+    transition: background-color .45s ease, color .45s ease, border-color .45s ease, box-shadow .45s ease, fill .45s ease, stroke .45s ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+    body.rz-app-body .rz-sidebar, .rz-sidebar-backdrop { transition: none; }
+}
+/* =========================================
+   ANIMATIONS DE TRANSITION (CLAIR / SOMBRE)
+   ========================================= */
+
+/* Désactive l'animation par défaut de View Transitions (on gère le cercle nous-mêmes) */
+::view-transition-old(root),
+::view-transition-new(root) { 
+    animation: none; 
+    mix-blend-mode: normal; 
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+
+/* Pendant le cercle, on coupe les transitions des vidéos pour éviter les saccades */
+.rz-theme-vt .rz-hero__video,
+.rz-theme-vt .rz-login-video-bg video { 
+    transition: none !important; 
+}
+
+/* Fallback : fondu de toutes les couleurs (pour Firefox/Safari) */
+.rz-theme-anim *:not(video),
+.rz-theme-anim *:not(video)::before,
+.rz-theme-anim *:not(video)::after {
+    transition: background-color .4s ease, color .4s ease, border-color .4s ease,
+                box-shadow .4s ease, fill .4s ease, stroke .4s ease !important;
+}
+
+/* Animation de l'icône du bouton (rotation) */
+#theme-toggle svg { 
+    transition: transform .5s cubic-bezier(.4,0,.2,1); 
+}
+#theme-toggle:active svg { 
+    transform: rotate(180deg) scale(.85); 
+}
+
+/* Respect de la préférence système pour réduire les animations */
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*), 
+    ::view-transition-old(*), 
+    ::view-transition-new(*) { 
+        animation: none !important; 
+    }
+    .rz-theme-anim *:not(video) {
+        transition: none !important;
+    }
+}
+
+/* Bouton de langue unique */
+.rz-lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: var(--rz-mist);
+    border: 1px solid var(--rz-border);
+    color: var(--rz-text);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+.rz-lang-toggle:hover {
+    background: var(--rz-primary);
+    color: var(--rz-on-primary);
+    border-color: var(--rz-primary);
+    transform: translateY(-1px);
+}
+.rz-lang-toggle .rz-flag {
+    width: 20px;
+    height: 14px;
+    border-radius: 2px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+.rz-lang-toggle .rz-flag--mg {
+    background: linear-gradient(90deg, #fff 33.3%, transparent 33.3%), linear-gradient(180deg, #fc3d32 50%, #007e3a 50%);
+}
+.rz-lang-toggle .rz-flag--fr {
+    background: linear-gradient(90deg, #0055a4 33.3%, #fff 33.3% 66.6%, #ef4135 66.6%);
+}

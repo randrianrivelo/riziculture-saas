@@ -1,0 +1,67 @@
+<?php
+
+return [
+    'nav' => [
+        'accueil' => 'Fandraisana',
+        'fonctionnalites' => 'Fitaovana',
+        'apercu' => 'Topi-maso',
+        'contact' => 'Fifandraisana',
+        'connexion' => 'Hiditra',
+        'mon_espace' => 'Ny sehatro',
+    ],
+    'hero' => [
+        'badge' => 'Fitantanana ny vary · Analamanga',
+        'titre_1' => 'Mamboly tsara,',
+        'titre_2' => 'mijinja bebe kokoa',
+        'description' => 'Sehatra iray hanaraha-maso ny fambolenao, ny rano, ny tahiry ary ny vokatrao, miaraka amin\'ny angona voatokana ho an\'ny toeram-pambolena tsirairay.',
+        'btn_commencer' => 'Hanomboka izao',
+        'btn_demo' => 'Hijery ny demo',
+        'puce_1' => 'Fanarahana ny fambolena',
+        'puce_2' => 'Tombantombana ny vokatra',
+        'puce_3' => 'Azo idirana na aiza na aiza',
+        'label_video' => 'Sary topi-maso: hosoloin\'ny horonan-tsary ny fototra',
+    ],
+    'carte' => [
+        'apercu' => 'Topi-maso ny demo',
+        'exemple' => 'Ohatra, tsy angona tena izy',
+        'meteo' => 'Masoandro',
+        'ville' => 'Antananarivo',
+        'rendement' => 'Tombantombana ny vokatra',
+        'fourchette' => 'Elanelana 4 100 ka hatramin\'ny 5 100',
+    ],
+    'selecteur' => [
+        'exploitation' => 'Toeram-pambolena',
+        'parcelle' => 'Tany fambolena',
+        'periode' => 'Fe-potoana',
+        'btn_voir' => 'Hijery ny angona',
+        'connexion_requise' => 'Ilaina ny hiditra',
+        'option_exploitation' => 'Safidio ny toeram-pambolena',
+        'option_parcelle' => 'Ny tany rehetra',
+        'option_periode' => 'Ity taona ity',
+    ],
+    'features' => [
+        'titre' => 'Natao ho an\'ny mpamboly',
+        'sous_titre' => 'Tompony iray, teknisiana maromaro, sehatra iray mazava.',
+        'carte_1_titre' => 'Ny toeram-pambolena tsirairay, ny sehatrany',
+        'carte_1_texte' => 'Ny angona dia tsy hita afa-tsy ny tompony sy ny teknisianany.',
+        'carte_2_titre' => 'Rano sy tahiry voafehy',
+        'carte_2_texte' => 'Ny tetibola rano amin\'ny fambolena iray sy ny tahirin\'ny akora dia tsy azo hihoatra.',
+        'carte_3_titre' => 'Tombantombana ny vokatra',
+        'carte_3_texte' => 'Tombantombana statistika miaraka amin\'ny elanelany, mba hialana mialoha ny vokatra nefa tsy ho toy ny antoka tanteraka.',
+    ],
+    'footer' => [
+        'contact' => 'Fifandraisana',
+        'email' => 'randrianarivelohyacinthe@gmail.com', // À VÉRIFIER
+        'copyright' => 'Riziculture SaaS · Tetikasa oniversite, ESMIA, L3 SIO, 2026',
+    ],
+    'etapes' => [
+        'titre'      => 'Ahoana no fampiasana azy',
+        'sous_titre' => 'Telo dingana fotsiny hanombohana.',
+        'e1_titre'   => 'Mamorona kaonty',
+        'e1_texte'   => 'Soraty ny anaranao sy ny mailakao dia vonona ny toerana fiasanao.',
+        'e2_titre'   => 'Ampidiro ny tanimbarinao',
+        'e2_texte'   => 'Ampidiro ao anaty rafitra ny fambolenao, ny tanimbary ary ny vanim-potoana.',
+        'e3_titre'   => 'Araho ny vokatrao',
+        'e3_texte'   => 'Jereo eo amin’ny toerana iray ny toetr’andro, ny famafazana rano ary ny vinavina vokatra.',
+    ],
+];

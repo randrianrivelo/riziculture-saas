@@ -12,6 +12,8 @@
             @endif
         </div>
 
+        <x-barre-recherche :route="route('notifications.index')" placeholder="Rechercher dans les notifications..." />
+
         @forelse ($notifications as $notification)
             <div class="rz-notification {{ $notification->read_at ? '' : 'rz-notification--unread' }}">
                 <div>

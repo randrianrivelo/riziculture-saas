@@ -7,15 +7,6 @@ use App\Models\MeteoReleve;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
-/**
- * Récupère la météo du jour pour une exploitation.
- *
- * API : Open-Meteo (gratuite, sans clé). Endpoint :
- * https://api.open-meteo.com/v1/forecast?latitude=...&longitude=...&current=temperature_2m,precipitation
- *
- * En cas d'échec (réseau, timeout), on bascule sur des données de secours
- * marquées `source = secours` (DONNÉES DE DÉMONSTRATION).
- */
 class MeteoService
 {
     public function pourExploitation(Exploitation $exploitation): ?MeteoReleve
@@ -26,25 +17,33 @@ class MeteoService
 
         $aujourdhui = now()->toDateString();
 
-        // 1. Relevé déjà en cache en base ?
+        // On regarde si on a déjà un relevé AUJOURD'HUI, mais on force l'API si le précédent était "secours"
         $existant = MeteoReleve::where('exploitation_id', $exploitation->id)
             ->where('date_releve', $aujourdhui)
             ->first();
 
-        if ($existant) {
+        // Si on a déjà un relevé API aujourd'hui, on le garde
+        if ($existant && $existant->source->value === 'api') {
             return $existant;
         }
 
-        // 2. Appel API Open-Meteo
+        // Sinon on tente l'API
         $donnees = $this->appelerApi($exploitation);
 
-        // 3. Fallback si l'API échoue
+        // Si l'API échoue, on bascule sur le secours
         if ($donnees === null) {
             $donnees = [
                 'temperature_moy' => 24.00,
                 'pluie_mm'        => 0.00,
+                'weather_code'    => 0,
                 'source'          => 'secours',
             ];
+        }
+
+        // Si on avait un ancien relevé, on le met à jour, sinon on le crée
+        if ($existant) {
+            $existant->update($donnees);
+            return $existant;
         }
 
         return MeteoReleve::create([
@@ -52,6 +51,7 @@ class MeteoService
             'date_releve'     => $aujourdhui,
             'temperature_moy' => $donnees['temperature_moy'],
             'pluie_mm'        => $donnees['pluie_mm'],
+            'weather_code'    => $donnees['weather_code'],
             'source'          => $donnees['source'],
         ]);
     }
@@ -59,14 +59,16 @@ class MeteoService
     private function appelerApi(Exploitation $exploitation): ?array
     {
         try {
-            $response = Http::timeout(5)->get('https://api.open-meteo.com/v1/forecast', [
+            // withoutVerifying() contourne les erreurs SSL sur XAMPP local
+            $response = Http::withoutVerifying()->timeout(5)->get('https://api.open-meteo.com/v1/forecast', [
                 'latitude'  => (float) $exploitation->latitude,
                 'longitude' => (float) $exploitation->longitude,
-                'current'   => 'temperature_2m,precipitation',
+                'current'   => 'temperature_2m,precipitation,weather_code',
                 'timezone'  => 'Indian/Antananarivo',
             ]);
 
             if (! $response->successful()) {
+                Log::warning('Open-Meteo a échoué : Status ' . $response->status());
                 return null;
             }
 
@@ -79,7 +81,8 @@ class MeteoService
 
             return [
                 'temperature_moy' => $current['temperature_2m'] ?? null,
-                'pluie_mm'        => $current['precipitation'] ?? null,
+                'pluie_mm'        => $current['precipitation'] ?? 0,
+                'weather_code'    => $current['weather_code'] ?? 0,
                 'source'          => 'api',
             ];
         } catch (\Throwable $e) {

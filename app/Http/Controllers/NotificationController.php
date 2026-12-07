@@ -13,12 +13,16 @@ class NotificationController extends Controller
 
     public function index(Request $request): View
     {
+        $search = $request->input('search');
+
         $notifications = $request->user()
             ->notifications()
+            ->when($search, fn ($query, $value) => $query->where('data->message', 'like', "%{$value}%"))
             ->orderByDesc('created_at')
-            ->paginate(20);
+            ->paginate(20)
+            ->withQueryString();
 
-        return view('notifications.index', compact('notifications'));
+        return view('notifications.index', compact('notifications', 'search'));
     }
 
     public function marquerLue(Request $request, string $id): RedirectResponse

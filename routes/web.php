@@ -5,13 +5,38 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\AuthController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => redirect()->route('login'));
+use App\Http\Controllers\AccueilController;
+
+// Page d'accueil publique
+Route::get('/', [AccueilController::class, 'index'])->name('accueil');
+Route::get('/demo', [\App\Http\Controllers\DemoController::class, 'index'])->name('demo');
+
+// Authentification
+Route::get('/connexion', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/connexion', [AuthController::class, 'login'])->name('login.post');
+Route::get('/inscription', [AuthController::class, 'showRegister'])->name('register');
+Route::post('/inscription', [AuthController::class, 'register'])->name('register.post');
+Route::post('/deconnexion', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+
+// Changement de langue (liste blanche)
+Route::get('/langue/{locale}', function ($locale) {
+    if (! in_array($locale, ['mg', 'fr'])) {
+        abort(404);
+    }
+    session(['locale' => $locale]);
+    return back();
+})->name('langue.switch');
 
 // Authentification
 Route::get('/connexion', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/connexion', [AuthController::class, 'login'])->name('login.post');
 Route::post('/deconnexion', [AuthController::class, 'logout'])
     ->middleware('auth')->name('logout');
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/onboarding', [\App\Http\Controllers\OnboardingController::class, 'show'])->name('onboarding.show');
+    Route::post('/onboarding', [\App\Http\Controllers\OnboardingController::class, 'store'])->name('onboarding.store');
+});
 
 // Tableau de bord
 Route::get('/tableau-de-bord', \App\Http\Controllers\TableauDeBordController::class)
@@ -171,4 +196,16 @@ Route::middleware(['auth'])->group(function () {
 Route::middleware(['auth', 'role:administrateur'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('supervision', [\App\Http\Controllers\Admin\SupervisionController::class, 'index'])
         ->name('supervision.index');
+});
+// Estimations
+Route::middleware(['auth'])->group(function () {
+    Route::get('estimations', [\App\Http\Controllers\EstimationController::class, 'index'])
+        ->name('estimations.index');
+        
+    Route::get('campagnes/{campagne}/estimation', [\App\Http\Controllers\EstimationController::class, 'show'])
+        ->name('estimations.show');
+        
+    Route::post('campagnes/{campagne}/estimation/recalculer', [\App\Http\Controllers\EstimationController::class, 'recalculer'])
+        ->middleware('role:responsable')
+        ->name('estimations.recalculer');
 });

@@ -20,20 +20,25 @@ class ParcelleController extends Controller
     {
         $this->authorize('viewAny', Parcelle::class);
 
-        $recherche = $request->input('q');
+        $search = $request->input('search');
 
         $parcelles = Parcelle::query()
-            ->when($recherche, function ($query, $q) {
-                $query->where(function ($sub) use ($q) {
-                    $sub->where('code', 'like', "%{$q}%")
-                        ->orWhere('nom', 'like', "%{$q}%");
-                });
+            ->when($search, function ($query, $search) {
+                $query->where('code', 'like', "%{$search}%")
+                      ->orWhere('nom', 'like', "%{$search}%");
             })
             ->orderBy('code')
             ->paginate(15)
             ->withQueryString();
 
-        return view('parcelles.index', compact('parcelles', 'recherche'));
+        // Statistiques
+        $stats = [
+            'total' => Parcelle::count(),
+            'superficie' => (string) Parcelle::sum('superficie_ha'),
+            'actives' => Parcelle::where('etat', 'active')->count(),
+        ];
+
+        return view('parcelles.index', compact('parcelles', 'search', 'stats'));
     }
 
     public function create(): View
@@ -46,17 +51,9 @@ class ParcelleController extends Controller
     {
         $parcelle = Parcelle::create($request->validated());
 
-        AuditService::log(
-            'parcelle_creee',
-            'Parcelle',
-            $parcelle->id,
-            ResultatAudit::Succes,
-            ['code' => $parcelle->code, 'nom' => $parcelle->nom],
-            $parcelle->exploitation_id
-        );
+        AuditService::log('parcelle_creee', 'Parcelle', $parcelle->id, ResultatAudit::Succes, ['code' => $parcelle->code], $parcelle->exploitation_id);
 
-        return redirect()->route('parcelles.index')
-            ->with('status', __('messages.parcelle.creee'));
+        return redirect()->route('parcelles.index')->with('status', __('messages.parcelle.creee'));
     }
 
     public function show(Parcelle $parcelle): View
@@ -75,39 +72,20 @@ class ParcelleController extends Controller
     {
         $parcelle->update($request->validated());
 
-        AuditService::log(
-            'parcelle_modifiee',
-            'Parcelle',
-            $parcelle->id,
-            ResultatAudit::Succes,
-            ['code' => $parcelle->code],
-            $parcelle->exploitation_id
-        );
+        AuditService::log('parcelle_modifiee', 'Parcelle', $parcelle->id, ResultatAudit::Succes, ['code' => $parcelle->code], $parcelle->exploitation_id);
 
-        return redirect()->route('parcelles.index')
-            ->with('status', __('messages.parcelle.modifiee'));
+        return redirect()->route('parcelles.index')->with('status', __('messages.parcelle.modifiee'));
     }
 
-    /**
-     * Désactivation (pas de suppression) : une parcelle liée à des campagnes
-     * ne doit jamais être supprimée pour préserver l'historique.
-     */
     public function toggleEtat(Parcelle $parcelle): RedirectResponse
     {
         $this->authorize('update', $parcelle);
 
         if ($parcelle->etat->value === 'active') {
-            // Vérifier qu'aucune campagne active n'est en cours sur cette parcelle
-            $aCampagneActive = $parcelle->campagnes()
-                ->where('statut', 'active')
-                ->exists();
-
+            $aCampagneActive = $parcelle->campagnes()->where('statut', 'active')->exists();
             if ($aCampagneActive) {
-                return back()->withErrors([
-                    'etat' => __('messages.parcelle.campagne_active_en_cours'),
-                ]);
+                return back()->withErrors(['etat' => __('messages.parcelle.campagne_active_en_cours')]);
             }
-
             $parcelle->etat = \App\Enums\EtatParcelle::Desactivee;
             $action = 'parcelle_desactivee';
         } else {
@@ -116,15 +94,7 @@ class ParcelleController extends Controller
         }
 
         $parcelle->save();
-
-        AuditService::log(
-            $action,
-            'Parcelle',
-            $parcelle->id,
-            ResultatAudit::Succes,
-            ['etat' => $parcelle->etat->value],
-            $parcelle->exploitation_id
-        );
+        AuditService::log($action, 'Parcelle', $parcelle->id, ResultatAudit::Succes, ['etat' => $parcelle->etat->value], $parcelle->exploitation_id);
 
         return back()->with('status', __('messages.parcelle.etat_modifie'));
     }

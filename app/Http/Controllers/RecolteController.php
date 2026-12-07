@@ -8,6 +8,7 @@ use App\Models\Recolte;
 use App\Services\RecolteService;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class RecolteController extends Controller
@@ -18,17 +19,37 @@ class RecolteController extends Controller
     {
     }
 
-    public function index(): View
+    public function index(Request $request): View
     {
         $this->authorize('viewAny', Recolte::class);
 
+        $search = $request->input('search');
+
         $recoltes = Recolte::with(['campagne', 'user'])
+            ->when($search, function ($query, $search) {
+                $query->where(function ($subQuery) use ($search) {
+                    $subQuery->where('date_recolte', 'like', "%{$search}%")
+                        ->orWhereHas('campagne', fn ($campagne) => $campagne->where('nom', 'like', "%{$search}%"));
+                });
+            })
             ->orderByDesc('date_recolte')
-            ->paginate(15);
+            ->paginate(15)
+            ->withQueryString();
 
-        $total = Recolte::sum('quantite_kg');
+        $total = (string) Recolte::sum('quantite_kg');
 
-        return view('recoltes.index', compact('recoltes', 'total'));
+        // Données pour le graphique (Récoltes par campagne)
+        $parCampagne = Recolte::select('campagne_id', \Illuminate\Support\Facades\DB::raw('SUM(quantite_kg) as total'))
+            ->with('campagne:id,nom')
+            ->groupBy('campagne_id')
+            ->orderByDesc('total')
+            ->take(5)
+            ->get();
+
+        $chartLabels = $parCampagne->map(fn($r) => $r->campagne?->nom ?? 'Inconnue')->toArray();
+        $chartValues = $parCampagne->pluck('total')->toArray();
+
+        return view('recoltes.index', compact('recoltes', 'total', 'chartLabels', 'chartValues', 'search'));
     }
 
     public function store(StoreRecolteRequest $request, Campagne $campagne): RedirectResponse

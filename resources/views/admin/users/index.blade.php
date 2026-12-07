@@ -2,6 +2,8 @@
 
 @section('content')
     <x-carte :titre="__('messages.admin.utilisateurs')">
+        <x-barre-recherche :route="route('admin.users.index')" placeholder="Rechercher par nom ou email..." />
+
         <x-tableau :entetes="[
             __('messages.admin.nom'),
             __('messages.admin.email'),

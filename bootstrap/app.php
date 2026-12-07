@@ -15,6 +15,13 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->alias([
             'role' => \App\Http\Middleware\RoleMiddleware::class,
+            'exploitation' => \App\Http\Middleware\EnsureExploitationExists::class,
+        ]);
+        
+        // Appliquer le middleware de langue et d'exploitation à toutes les routes web
+        $middleware->web(append: [
+            \App\Http\Middleware\SetLocale::class,
+            \App\Http\Middleware\EnsureExploitationExists::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
